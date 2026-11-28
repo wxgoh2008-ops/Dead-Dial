@@ -7,7 +7,7 @@ public class Player_Movements : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 MoveInput;
     private Animator animator;
-    private float LastFace_X = 1f;
+    public float LastFace_X = 1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,7 +33,6 @@ public class Player_Movements : MonoBehaviour
             animator.SetFloat("LastInput_Y", 0f);
 
         }
-
         MoveInput = context.ReadValue<Vector2>();
 
         if (MoveInput.x != 0) LastFace_X = Mathf.Sign(MoveInput.x);
