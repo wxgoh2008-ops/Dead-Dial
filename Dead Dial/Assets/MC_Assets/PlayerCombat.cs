@@ -11,6 +11,8 @@ public class PlayerCombat : MonoBehaviour
     public Transform attackPoint;
     public float AtkCD = 0.8f;
     private float AttackTimer = 0f;
+    public Vector2 AttackOffSet = new Vector2(0, -0.5f); // tinkering with the offset - vector2 is like the dimension
+    public int AtkDMG = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,7 +24,7 @@ public class PlayerCombat : MonoBehaviour
     void Update()
     {
 
-        attackPoint.position = transform.position + (Vector3)(direction.AimDir * 0.8f);
+        attackPoint.position = transform.position + (Vector3)(direction.AimDir * 0.8f) + (Vector3)AttackOffSet;
 
         //deduct attack timer by every frame. it a very small number like -0.16 every frame
         AttackTimer -= Time.deltaTime;
@@ -50,6 +52,10 @@ public class PlayerCombat : MonoBehaviour
         foreach (Collider2D enemy in HitEnemies)
         {
             Debug.Log("We hit " + enemy.name);
+            if(enemy.TryGetComponent(out EnemyHealth e))
+            {
+                e.TakeDamage(AtkDMG);
+            }
         }
     }
     void OnDrawGizmos()

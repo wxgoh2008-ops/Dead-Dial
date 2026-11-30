@@ -32,8 +32,8 @@ public class Player_Movements : MonoBehaviour
         // aim direction (8 way)
         if (MoveInput != Vector2.zero)
         {
-            float angle = Mathf.Atan2(MoveInput.y, MoveInput.x) * Mathf.Rad2Deg;
-            float snapped = Mathf.Round(angle / 45f) * 45f;
+            float angle = Mathf.Atan2(MoveInput.y, MoveInput.x) * Mathf.Rad2Deg; 
+            float snapped = Mathf.Round(angle / 45f) * 45f; // make it diagonal
             AimDir = new Vector2(Mathf.Cos(snapped * Mathf.Deg2Rad), Mathf.Sin(snapped * Mathf.Deg2Rad));
         }
 

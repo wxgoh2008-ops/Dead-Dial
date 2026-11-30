@@ -385,7 +385,7 @@ Transform:
   m_GameObject: {fileID: 1493896328}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.124, y: -0.117, z: 0}
+  m_LocalPosition: {x: 0.126, y: -0.106, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -405,6 +405,7 @@ GameObject:
   - component: {fileID: 1727357301}
   - component: {fileID: 1727357300}
   - component: {fileID: 1727357305}
+  - component: {fileID: 1727357306}
   m_Layer: 6
   m_Name: MZombie_0
   m_TagString: Untagged
@@ -598,6 +599,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.20496081, y: 0.4248991}
   m_EdgeRadius: 0
+--- !u!114 &1727357306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727357299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39c2488ea9cfdf646994665f48c18dc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  Maxhealth: 5
 --- !u!1 &1897625432
 GameObject:
   m_ObjectHideFlags: 0
@@ -891,12 +905,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   animator: {fileID: 1897625435}
   direction: {fileID: 1897625438}
-  attackRange: 0.5
+  attackRange: 1
   Enemylayer:
     serializedVersion: 2
     m_Bits: 64
   attackPoint: {fileID: 1493896329}
   AtkCD: 0.8
+  AttackOffSet: {x: 0, y: -0.5}
+  AtkDMG: 1
 --- !u!1001 &1919357545578941616
 PrefabInstance:
   m_ObjectHideFlags: 0
