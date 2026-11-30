@@ -41,7 +41,6 @@ public class PlayerCombat : MonoBehaviour
     {
         //attack 
         animator.SetTrigger("Attack");
-
         //detect enemy
         Collider2D[] HitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, Enemylayer);
 
@@ -49,16 +48,16 @@ public class PlayerCombat : MonoBehaviour
         if (HitEnemies.Length == 0)
             Debug.Log("Missed");
 
-        foreach (Collider2D enemy in HitEnemies)
+        foreach (Collider2D enemy in HitEnemies) // if it collide with the enemy it will trigger
         {
             Debug.Log("We hit " + enemy.name);
-            if(enemy.TryGetComponent(out EnemyHealth e))
+            if(enemy.TryGetComponent(out EnemyHealth e)) // this will search for EnemyHealth script on object it collide
             {
-                e.TakeDamage(AtkDMG);
+                e.TakeDamage(AtkDMG); // passs the AtkDMG value to TakeDamage() in EnemyHealth script
             }
         }
     }
-    void OnDrawGizmos()
+    void OnDrawGizmos() // show the attack hitbox (very usefull)
     {
         if (attackPoint == null) return;
         Gizmos.DrawWireSphere(attackPoint.position, attackRange);

@@ -18,10 +18,10 @@ public class EnemyHealth : MonoBehaviour
         
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage) // this will check for any number it get
     {
         CurrentHealth -= damage;
-        Debug.Log(name + "HP: " + CurrentHealth);
+        Debug.Log(name + "HP: " + CurrentHealth); 
 
         if (CurrentHealth <= 0)
         {
