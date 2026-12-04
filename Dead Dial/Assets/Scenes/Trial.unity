@@ -913,6 +913,7 @@ MonoBehaviour:
   AtkCD: 0.8
   AttackOffSet: {x: 0, y: -0.5}
   AtkDMG: 1
+  slashPrefab: {fileID: 4202672906671853583, guid: 0be6f4110b3d0844a9d92a43998c7a26, type: 3}
 --- !u!1001 &1919357545578941616
 PrefabInstance:
   m_ObjectHideFlags: 0

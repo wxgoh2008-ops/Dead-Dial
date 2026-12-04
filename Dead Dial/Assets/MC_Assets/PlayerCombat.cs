@@ -13,6 +13,7 @@ public class PlayerCombat : MonoBehaviour
     private float AttackTimer = 0f;
     public Vector2 AttackOffSet = new Vector2(0, -0.5f); // tinkering with the offset - vector2 is like the dimension
     public int AtkDMG = 1;
+    public GameObject slashPrefab;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,6 +42,9 @@ public class PlayerCombat : MonoBehaviour
     {
         //attack 
         animator.SetTrigger("Attack");
+        float angle = Mathf.Atan2(direction.AimDir.y, direction.AimDir.x) * Mathf.Rad2Deg;
+        GameObject slash = Instantiate(slashPrefab, attackPoint.position, Quaternion.Euler(0, 0, angle));
+        Destroy(slash, 0.5f);
         //detect enemy
         Collider2D[] HitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, Enemylayer);
 
