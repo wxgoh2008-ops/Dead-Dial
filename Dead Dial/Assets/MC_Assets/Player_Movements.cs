@@ -5,9 +5,10 @@ public class Player_Movements : MonoBehaviour
 {
     [SerializeField] private float MoveSpeed = 5f;
     private Rigidbody2D rb;
-    private Vector2 MoveInput;
+    private Vector2 MoveInput; // movement wasd
     private Animator animator;
-    private float LastFace_X = 1f;
+    public float LastFace_X = 1f; // hold the MC last horizontal
+    public Vector2 AimDir { get; private set; } = Vector2.right;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,23 +23,25 @@ public class Player_Movements : MonoBehaviour
         rb.linearVelocity = MoveInput * MoveSpeed;
     }
 
-    public void Move(InputAction.CallbackContext context)
+    public void Move(InputAction.CallbackContext context) // Player input. context  hold the input info
     {
-        animator.SetBool("IsWalking", true);
+        MoveInput = context.ReadValue<Vector2>(); // read the current direction
 
-        if (context.canceled)
+        animator.SetBool("IsWalking", MoveInput != Vector2.zero);
+
+        // aim direction (8 way)
+        if (MoveInput != Vector2.zero)
         {
-            animator.SetBool("IsWalking", false);
-            animator.SetFloat("LastInput_X", LastFace_X);
-            animator.SetFloat("LastInput_Y", 0f);
-
+            float angle = Mathf.Atan2(MoveInput.y, MoveInput.x) * Mathf.Rad2Deg; 
+            float snapped = Mathf.Round(angle / 45f) * 45f; // make it diagonal
+            AimDir = new Vector2(Mathf.Cos(snapped * Mathf.Deg2Rad), Mathf.Sin(snapped * Mathf.Deg2Rad));
         }
-
-        MoveInput = context.ReadValue<Vector2>();
 
         if (MoveInput.x != 0) LastFace_X = Mathf.Sign(MoveInput.x);
 
         animator.SetFloat("Input_X", LastFace_X);
         animator.SetFloat("Input_Y", 0f);
+        animator.SetFloat("LastInput_X", LastFace_X);
+        animator.SetFloat("LastInput_Y", 0f);
     }
 }
