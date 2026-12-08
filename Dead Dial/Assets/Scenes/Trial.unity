@@ -703,7 +703,7 @@ Transform:
   m_GameObject: {fileID: 1897625432}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.45, y: 0.85, z: 0.000000041601705}
+  m_LocalPosition: {x: -4.55, y: 0.76, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -872,6 +872,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
     m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1897625438}
+        m_TargetAssemblyTypeName: Player_Movements, Assembly-CSharp
+        m_MethodName: Dash
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: f8b690d5-47fd-47a4-97f9-b8d58a4f86c4
+    m_ActionName: 'Player/dash[/Keyboard/e]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -891,6 +907,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   MoveSpeed: 7
   LastFace_X: 1
+  dashSpeed: 15
+  dashTime: 0.15
+  dashCooldown: 1
 --- !u!114 &1897625439
 MonoBehaviour:
   m_ObjectHideFlags: 0

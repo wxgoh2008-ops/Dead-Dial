@@ -3,12 +3,20 @@ using UnityEngine.InputSystem;
 
 public class Player_Movements : MonoBehaviour
 {
-    [SerializeField] private float MoveSpeed = 5f;
+    [SerializeField] private float MoveSpeed = 5f; 
+
     private Rigidbody2D rb;
     private Vector2 MoveInput; // movement wasd
     private Animator animator;
     public float LastFace_X = 1f; // hold the MC last horizontal
     public Vector2 AimDir { get; private set; } = Vector2.right;
+
+    [SerializeField] private float dashSpeed = 15f;
+    [SerializeField] private float dashTime = 0.15f;
+    [SerializeField] private float dashCooldown = 1f;
+    private bool isDashing;
+    private float dashTimer;
+    private float dashCooldownTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,7 +28,18 @@ public class Player_Movements : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        rb.linearVelocity = MoveInput * MoveSpeed;
+        dashCooldownTimer -= Time.deltaTime;
+
+        if (isDashing)
+        {
+            rb.linearVelocity = AimDir * dashSpeed; // dash in the direction you're facing
+            dashTimer -= Time.deltaTime;
+            if (dashTimer <= 0f) isDashing = false;
+        }
+        else
+        {
+            rb.linearVelocity = MoveInput * MoveSpeed;
+        }
     }
 
     public void Move(InputAction.CallbackContext context) // Player input. context  hold the input info
@@ -43,5 +62,14 @@ public class Player_Movements : MonoBehaviour
         animator.SetFloat("Input_Y", 0f);
         animator.SetFloat("LastInput_X", LastFace_X);
         animator.SetFloat("LastInput_Y", 0f);
+    }
+    public void Dash(InputAction.CallbackContext context)
+    {
+        if (context.performed && dashCooldownTimer <= 0f && !isDashing)
+        {
+            isDashing = true;
+            dashTimer = dashTime;
+            dashCooldownTimer = dashCooldown;
+        }
     }
 }
