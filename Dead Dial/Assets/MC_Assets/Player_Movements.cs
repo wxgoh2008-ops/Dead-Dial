@@ -70,6 +70,7 @@ public class Player_Movements : MonoBehaviour
             isDashing = true;
             dashTimer = dashTime;
             dashCooldownTimer = dashCooldown;
+            animator.SetTrigger("Dashing");
         }
     }
 }

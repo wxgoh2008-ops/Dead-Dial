@@ -909,7 +909,7 @@ MonoBehaviour:
   LastFace_X: 1
   dashSpeed: 15
   dashTime: 0.15
-  dashCooldown: 1
+  dashCooldown: 2
 --- !u!114 &1897625439
 MonoBehaviour:
   m_ObjectHideFlags: 0
