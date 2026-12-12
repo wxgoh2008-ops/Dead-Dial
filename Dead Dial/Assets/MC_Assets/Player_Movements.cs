@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Player_Movements : MonoBehaviour
 {
-    [SerializeField] private float MoveSpeed = 5f; 
+    [SerializeField] private float MoveSpeed = 5f;   
 
     private Rigidbody2D rb;
     private Vector2 MoveInput; // movement wasd
@@ -11,12 +11,12 @@ public class Player_Movements : MonoBehaviour
     public float LastFace_X = 1f; // hold the MC last horizontal
     public Vector2 AimDir { get; private set; } = Vector2.right;
 
-    [SerializeField] private float dashSpeed = 15f;
-    [SerializeField] private float dashTime = 0.15f;
-    [SerializeField] private float dashCooldown = 1f;
-    private bool isDashing;
-    private float dashTimer;
-    private float dashCooldownTimer;
+    [SerializeField] private float DashSpeed = 15f;
+    [SerializeField] private float DashTime = 0.15f;
+    [SerializeField] private float DashCooldown = 1f;
+    private bool IsDashing;
+    private float DashTimer;
+    private float DashCooldownTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,13 +28,13 @@ public class Player_Movements : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        dashCooldownTimer -= Time.deltaTime;
+        DashCooldownTimer -= Time.deltaTime;
 
-        if (isDashing)
+        if (IsDashing)
         {
-            rb.linearVelocity = AimDir * dashSpeed; // dash in the direction you're facing
-            dashTimer -= Time.deltaTime;
-            if (dashTimer <= 0f) isDashing = false;
+            rb.linearVelocity = AimDir * DashSpeed; // dash in the direction you're facing
+            DashTimer -= Time.deltaTime;
+            if (DashTimer <= 0f) IsDashing = false;
         }
         else
         {
@@ -65,11 +65,11 @@ public class Player_Movements : MonoBehaviour
     }
     public void Dash(InputAction.CallbackContext context)
     {
-        if (context.performed && dashCooldownTimer <= 0f && !isDashing)
+        if (context.performed && DashCooldownTimer <= 0f && !IsDashing)
         {
-            isDashing = true;
-            dashTimer = dashTime;
-            dashCooldownTimer = dashCooldown;
+            IsDashing = true;
+            DashTimer = DashTime;
+            DashCooldownTimer = DashCooldown;
             animator.SetTrigger("Dashing");
         }
     }

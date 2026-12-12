@@ -29,35 +29,30 @@ public class PlayerCombat : MonoBehaviour
 
         //deduct attack timer by every frame. it a very small number like -0.16 every frame
         AttackTimer -= Time.deltaTime;
-
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && AttackTimer <= 0f)
-        {
-            // we add number to whatever number AtkCD is so it will not attack until Attacktimer reach zero
-            AttackTimer = AtkCD;
-            Attack();
-        }
     }
-    
-    void Attack()
+
+    public void Attack(InputAction.CallbackContext context)
     {
-        //attack 
+        if (!context.performed || AttackTimer > 0f) return; // ignore release and cooldown
+
+        AttackTimer = AtkCD;
+
         animator.SetTrigger("Attack");
         float angle = Mathf.Atan2(direction.AimDir.y, direction.AimDir.x) * Mathf.Rad2Deg;
         GameObject slash = Instantiate(slashPrefab, attackPoint.position, Quaternion.Euler(0, 0, angle));
         Destroy(slash, 0.5f);
-        //detect enemy
+
         Collider2D[] HitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, Enemylayer);
 
-        //damage enemy
         if (HitEnemies.Length == 0)
             Debug.Log("Missed");
 
-        foreach (Collider2D enemy in HitEnemies) // if it collide with the enemy it will trigger
+        foreach (Collider2D enemy in HitEnemies)
         {
             Debug.Log("We hit " + enemy.name);
-            if(enemy.TryGetComponent(out EnemyHealth e)) // this will search for EnemyHealth script on object it collide
+            if (enemy.TryGetComponent(out EnemyHealth e))
             {
-                e.TakeDamage(AtkDMG); // passs the AtkDMG value to TakeDamage() in EnemyHealth script
+                e.TakeDamage(AtkDMG);
             }
         }
     }
