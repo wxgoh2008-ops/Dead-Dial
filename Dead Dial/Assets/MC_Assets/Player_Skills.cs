@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class Player_Skills : MonoBehaviour
 {
     public Player_Health health;
+    public ParticleSystem ImmuneParticle;
     public float ImmunityDuration = 2f;
     public float ImmunityCD = 5f;
     private float ImmunityCDTimer = 0f;
@@ -26,6 +27,7 @@ public class Player_Skills : MonoBehaviour
 
             if (ImmunityDurationTimer <= 0f)
             {
+                ImmuneParticle.Stop();
                 health.IsImmune = false;   // immunity ends
                 Debug.Log("Immune end");
             }
@@ -38,6 +40,7 @@ public class Player_Skills : MonoBehaviour
         if (ImmunityCDTimer > 0f || health.IsImmune) return;
 
         Debug.Log("Is immmune");
+        ImmuneParticle.Play();
         health.IsImmune = true;
         ImmunityCDTimer = ImmunityCD;
         ImmunityDurationTimer = ImmunityDuration;
