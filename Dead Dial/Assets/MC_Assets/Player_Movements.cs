@@ -3,12 +3,20 @@ using UnityEngine.InputSystem;
 
 public class Player_Movements : MonoBehaviour
 {
-    [SerializeField] private float MoveSpeed = 5f;
+    [SerializeField] private float MoveSpeed = 5f;   
+
     private Rigidbody2D rb;
     private Vector2 MoveInput; // movement wasd
     private Animator animator;
     public float LastFace_X = 1f; // hold the MC last horizontal
     public Vector2 AimDir { get; private set; } = Vector2.right;
+
+    [SerializeField] private float DashSpeed = 15f;
+    [SerializeField] private float DashTime = 0.15f;
+    [SerializeField] private float DashCooldown = 1f;
+    private bool IsDashing;
+    private float DashTimer;
+    private float DashCooldownTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,7 +28,18 @@ public class Player_Movements : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        rb.linearVelocity = MoveInput * MoveSpeed;
+        DashCooldownTimer -= Time.deltaTime;
+
+        if (IsDashing)
+        {
+            rb.linearVelocity = AimDir * DashSpeed; // dash in the direction you're facing
+            DashTimer -= Time.deltaTime;
+            if (DashTimer <= 0f) IsDashing = false;
+        }
+        else
+        {
+            rb.linearVelocity = MoveInput * MoveSpeed;
+        }
     }
 
     public void Move(InputAction.CallbackContext context) // Player input. context  hold the input info
@@ -43,5 +62,15 @@ public class Player_Movements : MonoBehaviour
         animator.SetFloat("Input_Y", 0f);
         animator.SetFloat("LastInput_X", LastFace_X);
         animator.SetFloat("LastInput_Y", 0f);
+    }
+    public void Dash(InputAction.CallbackContext context)
+    {
+        if (context.performed && DashCooldownTimer <= 0f && !IsDashing)
+        {
+            IsDashing = true;
+            DashTimer = DashTime;
+            DashCooldownTimer = DashCooldown;
+            animator.SetTrigger("Dashing");
+        }
     }
 }
