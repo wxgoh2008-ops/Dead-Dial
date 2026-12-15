@@ -21,4 +21,9 @@ public class LevelSelectMenu : MonoBehaviour
     {
         SceneManager.LoadScene("Level" + levelNumber);
     }
+    
+    public void BackToMenu()
+    {
+        SceneManager.LoadScene("Main Menu");
+    }
 }
