@@ -112,7 +112,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -152,7 +152,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -193,12 +193,12 @@ TextureImporter:
       name: MutantSlash_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 258
-        width: 20
-        height: 8
+        x: 0
+        y: 250
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -215,12 +215,12 @@ TextureImporter:
       name: MutantSlash_1
       rect:
         serializedVersion: 2
-        x: 123
-        y: 256
-        width: 26
-        height: 20
+        x: 120
+        y: 250
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -237,12 +237,12 @@ TextureImporter:
       name: MutantSlash_2
       rect:
         serializedVersion: 2
-        x: 243
-        y: 256
-        width: 31
-        height: 20
+        x: 240
+        y: 250
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -259,12 +259,12 @@ TextureImporter:
       name: MutantSlash_3
       rect:
         serializedVersion: 2
-        x: 363
-        y: 256
-        width: 38
-        height: 20
+        x: 360
+        y: 250
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -281,12 +281,12 @@ TextureImporter:
       name: MutantSlash_4
       rect:
         serializedVersion: 2
-        x: 483
-        y: 256
-        width: 50
-        height: 20
+        x: 480
+        y: 250
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -303,12 +303,12 @@ TextureImporter:
       name: MutantSlash_5
       rect:
         serializedVersion: 2
-        x: 3
-        y: 205
-        width: 54
-        height: 21
+        x: 0
+        y: 200
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -325,12 +325,12 @@ TextureImporter:
       name: MutantSlash_6
       rect:
         serializedVersion: 2
-        x: 123
-        y: 204
-        width: 59
-        height: 28
+        x: 120
+        y: 200
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -347,12 +347,12 @@ TextureImporter:
       name: MutantSlash_7
       rect:
         serializedVersion: 2
-        x: 243
-        y: 204
-        width: 76
-        height: 28
+        x: 240
+        y: 200
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -369,12 +369,12 @@ TextureImporter:
       name: MutantSlash_8
       rect:
         serializedVersion: 2
-        x: 363
-        y: 204
-        width: 84
-        height: 28
+        x: 360
+        y: 200
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -391,12 +391,12 @@ TextureImporter:
       name: MutantSlash_9
       rect:
         serializedVersion: 2
-        x: 483
-        y: 204
-        width: 95
-        height: 36
+        x: 480
+        y: 200
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -413,12 +413,12 @@ TextureImporter:
       name: MutantSlash_10
       rect:
         serializedVersion: 2
-        x: 3
-        y: 154
-        width: 111
-        height: 37
+        x: 0
+        y: 150
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -435,12 +435,12 @@ TextureImporter:
       name: MutantSlash_11
       rect:
         serializedVersion: 2
-        x: 123
-        y: 154
-        width: 111
-        height: 37
+        x: 120
+        y: 150
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: MutantSlash_12
       rect:
         serializedVersion: 2
-        x: 243
-        y: 154
-        width: 111
-        height: 37
+        x: 240
+        y: 150
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -479,12 +479,12 @@ TextureImporter:
       name: MutantSlash_13
       rect:
         serializedVersion: 2
-        x: 457
-        y: 158
-        width: 20
-        height: 8
+        x: 360
+        y: 150
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -501,12 +501,12 @@ TextureImporter:
       name: MutantSlash_14
       rect:
         serializedVersion: 2
-        x: 571
-        y: 156
-        width: 26
-        height: 20
+        x: 480
+        y: 150
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -523,12 +523,12 @@ TextureImporter:
       name: MutantSlash_15
       rect:
         serializedVersion: 2
-        x: 86
-        y: 106
-        width: 31
-        height: 20
+        x: 0
+        y: 100
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -545,12 +545,12 @@ TextureImporter:
       name: MutantSlash_16
       rect:
         serializedVersion: 2
-        x: 199
-        y: 106
-        width: 38
-        height: 20
+        x: 120
+        y: 100
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -567,12 +567,12 @@ TextureImporter:
       name: MutantSlash_17
       rect:
         serializedVersion: 2
-        x: 307
-        y: 106
-        width: 50
-        height: 20
+        x: 240
+        y: 100
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -589,12 +589,12 @@ TextureImporter:
       name: MutantSlash_18
       rect:
         serializedVersion: 2
-        x: 423
-        y: 105
-        width: 54
-        height: 21
+        x: 360
+        y: 100
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -611,12 +611,12 @@ TextureImporter:
       name: MutantSlash_19
       rect:
         serializedVersion: 2
-        x: 538
-        y: 104
-        width: 59
-        height: 28
+        x: 480
+        y: 100
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -633,12 +633,12 @@ TextureImporter:
       name: MutantSlash_20
       rect:
         serializedVersion: 2
-        x: 41
-        y: 54
-        width: 76
-        height: 28
+        x: 0
+        y: 50
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -655,12 +655,12 @@ TextureImporter:
       name: MutantSlash_21
       rect:
         serializedVersion: 2
-        x: 153
-        y: 54
-        width: 84
-        height: 28
+        x: 120
+        y: 50
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -677,12 +677,12 @@ TextureImporter:
       name: MutantSlash_22
       rect:
         serializedVersion: 2
-        x: 262
-        y: 54
-        width: 95
-        height: 36
+        x: 240
+        y: 50
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -699,12 +699,12 @@ TextureImporter:
       name: MutantSlash_23
       rect:
         serializedVersion: 2
-        x: 366
-        y: 54
-        width: 111
-        height: 37
+        x: 360
+        y: 50
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -721,12 +721,12 @@ TextureImporter:
       name: MutantSlash_24
       rect:
         serializedVersion: 2
-        x: 486
-        y: 54
-        width: 111
-        height: 37
+        x: 480
+        y: 50
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -743,12 +743,12 @@ TextureImporter:
       name: MutantSlash_25
       rect:
         serializedVersion: 2
-        x: 6
-        y: 4
-        width: 111
-        height: 37
+        x: 0
+        y: 0
+        width: 120
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -765,7 +765,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 7526a742a7155524caf7a430763e2f80
     internalID: 0
     vertices: []
     indices: 
@@ -773,7 +773,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":120.0,"y":50.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       MutantSlash_0: 1457446740509710493
       MutantSlash_1: 371053586575594835
