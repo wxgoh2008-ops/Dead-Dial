@@ -3,6 +3,13 @@ using UnityEngine.InputSystem;
 
 public class Player_Skills : MonoBehaviour
 {
+    public Player_Movements movement;
+    public Animator animator;
+    public float HealCD = 1f;
+    public int HealAmount = 1;
+    private float HealCDTimer = 0f;
+    private bool IsHealing = false;
+// -------------------------------------------------------------------------
     public Player_Health health;
     public ParticleSystem ImmuneParticle;
     public float ImmunityDuration = 2f;
@@ -19,6 +26,7 @@ public class Player_Skills : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Immune code timer
         ImmunityCDTimer -= Time.deltaTime;
 
         if (health.IsImmune)
@@ -32,8 +40,44 @@ public class Player_Skills : MonoBehaviour
                 Debug.Log("Immune end");
             }
         }
+        // Healing code timer
+        HealCDTimer -= Time.deltaTime;
     }
+    public void Healing(InputAction.CallbackContext context)
+    {
+        Debug.Log("Heal phase: " + context.phase + " | IsHealing: " + IsHealing);
+        if (context.started)                 // start to hold
+        {
+            if (HealCDTimer > 0f || IsHealing) return;
 
+            IsHealing = true;
+            movement.CanMove = false;
+            animator.SetBool("IsHealing", true);
+        }
+        else if (context.performed)          // heal when timer end
+        {
+            if (!IsHealing) return;          // heal was cancelled by damage, so no heal
+
+            health.Heal(HealAmount);
+            HealCDTimer = HealCD;
+            IsHealing = false;
+            movement.CanMove = true;
+            animator.SetBool("IsHealing", false);
+        }
+        else if (context.canceled)           // let go early
+        {
+            CancelHeal();
+        }
+    }
+    public void CancelHeal()
+    {
+        if (!IsHealing) return;
+
+        HealCDTimer = 0f;
+        IsHealing = false;
+        movement.CanMove = true;
+        animator.SetBool("IsHealing", false);
+    }
     public void Immunity(InputAction.CallbackContext context)
     {
         if (!context.performed) return;

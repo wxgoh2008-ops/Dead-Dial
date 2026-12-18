@@ -1,10 +1,11 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Player_Movements : MonoBehaviour
 {
-    [SerializeField] private float MoveSpeed = 5f;   
-
+    [SerializeField] private float MoveSpeed = 5f;
+    public bool CanMove = true;
     private Rigidbody2D rb;
     private Vector2 MoveInput; // movement wasd
     private Animator animator;
@@ -28,6 +29,14 @@ public class Player_Movements : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // code for not letting MC move
+        if (!CanMove)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+// -----------------------------------------------------------
         DashCooldownTimer -= Time.deltaTime;
 
         if (IsDashing)
@@ -65,6 +74,8 @@ public class Player_Movements : MonoBehaviour
     }
     public void Dash(InputAction.CallbackContext context)
     {
+        if (!CanMove) return;
+
         if (context.performed && DashCooldownTimer <= 0f && !IsDashing)
         {
             IsDashing = true;

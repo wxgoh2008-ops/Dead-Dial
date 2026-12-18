@@ -33,7 +33,7 @@ public class PlayerCombat : MonoBehaviour
 
     public void Attack(InputAction.CallbackContext context)
     {
-        if (!context.performed || AttackTimer > 0f) return; // ignore release and cooldown
+        if (!context.performed || AttackTimer > 0f || !direction.CanMove) return; // ignore release and cooldown
 
         AttackTimer = AtkCD;
 
