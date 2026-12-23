@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Player_Health : MonoBehaviour
 {
+    public Player_Skills Skills;
     public int MaxHealth = 5;
     private int CurrentHealth;
     public bool IsImmune;
@@ -21,11 +22,18 @@ public class Player_Health : MonoBehaviour
         if (IsImmune) return;
 
         CurrentHealth -= damage;
+        Skills.CancelHeal();
         Debug.Log(name + "HP: " + CurrentHealth);
 
         if (CurrentHealth <= 0)
         {
             Destroy(gameObject);
         }
+    }
+    public void Heal(int amount)
+    {
+        if (CurrentHealth <= 0) return;
+        CurrentHealth = Mathf.Min(CurrentHealth + amount, MaxHealth);
+        Debug.Log("HP: " + CurrentHealth);
     }
 }
