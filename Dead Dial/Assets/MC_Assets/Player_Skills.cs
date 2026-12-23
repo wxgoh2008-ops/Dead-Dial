@@ -16,6 +16,13 @@ public class Player_Skills : MonoBehaviour
     public float ImmunityCD = 5f;
     private float ImmunityCDTimer = 0f;
     private float ImmunityDurationTimer = 0f;
+    // --------------------------------------------------------------------------
+    public PlayerCombat damage;
+    public float RageDuration = 2f;
+    public float RageCD = 5f;
+    public float RageCDTimer = 0f;
+    public float RageDurationTimer = 0f;
+    public ParticleSystem RageParticle;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,6 +45,17 @@ public class Player_Skills : MonoBehaviour
                 ImmuneParticle.Stop();
                 health.IsImmune = false;   // immunity ends
                 Debug.Log("Immune end");
+            }
+        }
+        RageCDTimer -= Time.deltaTime;
+        if (damage.IsRage)
+        {
+            RageDurationTimer -= Time.deltaTime;
+            if (RageDurationTimer <= 0f)
+            {
+                RageParticle.Stop();
+                damage.IsRage = false;
+                Debug.Log("Rage End");
             }
         }
         // Healing code timer
@@ -88,5 +106,16 @@ public class Player_Skills : MonoBehaviour
         health.IsImmune = true;
         ImmunityCDTimer = ImmunityCD;
         ImmunityDurationTimer = ImmunityDuration;
+    }
+    public void Rage(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return; // if still doing it return
+        if (RageCDTimer > 0f || damage.IsRage) return;
+
+        Debug.Log("Im mad rn");
+        RageParticle.Play();
+        damage.IsRage = true;
+        RageCDTimer = RageCD;
+        RageDurationTimer = RageDuration;
     }
 }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic; 
 
 public class PlayerCombat : MonoBehaviour
 {
@@ -14,6 +15,11 @@ public class PlayerCombat : MonoBehaviour
     public Vector2 AttackOffSet = new Vector2(0, -0.5f); // tinkering with the offset - vector2 is like the dimension
     public int AtkDMG = 1;
     public GameObject slashPrefab;
+    // -----------------------------------------------------
+    public bool IsRage;
+    public int RageMult = 2;
+    // --------------------------------------------------
+    public float AttackClip = 0.40f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -37,6 +43,7 @@ public class PlayerCombat : MonoBehaviour
 
         AttackTimer = AtkCD;
 
+        animator.SetFloat("ATKSpeed", Mathf.Max(1f, AttackClip / AtkCD));
         animator.SetTrigger("Attack");
         float angle = Mathf.Atan2(direction.AimDir.y, direction.AimDir.x) * Mathf.Rad2Deg;
         GameObject slash = Instantiate(slashPrefab, attackPoint.position, Quaternion.Euler(0, 0, angle));
@@ -47,12 +54,22 @@ public class PlayerCombat : MonoBehaviour
         if (HitEnemies.Length == 0)
             Debug.Log("Missed");
 
+        HashSet<GameObject> alreadyHit = new HashSet<GameObject>();
+
         foreach (Collider2D enemy in HitEnemies)
         {
+            if (!alreadyHit.Add(enemy.gameObject)) continue;
+
             Debug.Log("We hit " + enemy.name);
             if (enemy.TryGetComponent(out EnemyHealth e))
             {
-                e.TakeDamage(AtkDMG);
+                int dmg = IsRage ? AtkDMG * RageMult : AtkDMG;
+                e.TakeDamage(dmg);
+            }
+            else if (enemy.TryGetComponent(out BossHealth b))
+            {
+                int dmg = IsRage ? AtkDMG * RageMult : AtkDMG;
+                b.TakeDamage(dmg);
             }
         }
     }
