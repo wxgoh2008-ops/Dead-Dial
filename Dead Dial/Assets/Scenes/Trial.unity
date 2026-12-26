@@ -5541,6 +5541,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 50
+  currentHealth: 0
   bossBar: {fileID: 0}
 --- !u!1 &1727357299
 GameObject:
@@ -6113,7 +6114,19 @@ MonoBehaviour:
     m_ActionId: 852140f2-7766-474d-8707-702459ba45f3
     m_ActionName: 'Player/Interact[/Keyboard/e]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1897625441}
+        m_TargetAssemblyTypeName: Player_Skills, Assembly-CSharp
+        m_MethodName: WindSlash
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: f1ba0d36-48eb-4cd5-b651-1c94a6531f70
     m_ActionName: 'Player/Jump[/Keyboard/space]'
   - m_PersistentCalls:
@@ -6318,6 +6331,10 @@ MonoBehaviour:
   RageCDTimer: 0
   RageDurationTimer: 0
   RageParticle: {fileID: 681253763}
+  WindSlashPrefab: {fileID: 5607202509035343415, guid: f9879f60b5baf14468a1368483c7a863, type: 3}
+  WindslashSpeed: 20
+  WindslashCD: 2
+  WindSlashTimer: 0
 --- !u!70 &1897625442
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -6536,6 +6553,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   maxHealth: 30
+  currentHealth: 0
   bossBar: {fileID: 1182990428}
 --- !u!61 &1911899511
 BoxCollider2D:

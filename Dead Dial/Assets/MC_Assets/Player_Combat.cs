@@ -47,6 +47,13 @@ public class PlayerCombat : MonoBehaviour
         animator.SetTrigger("Attack");
         float angle = Mathf.Atan2(direction.AimDir.y, direction.AimDir.x) * Mathf.Rad2Deg;
         GameObject slash = Instantiate(slashPrefab, attackPoint.position, Quaternion.Euler(0, 0, angle));
+        if (angle > 90 || angle < -90)   // facing left
+        //{
+        //    slash.transform.rotation = Quaternion.Euler(0,0,55f);
+        //    ParticleSystem ps = slash.GetComponentInChildren<ParticleSystem>();
+        //    var rot = ps.rotationOverLifetime;
+        //    rot.z = new ParticleSystem.MinMaxCurve(rot.z.constant + 90f);       // this is tiring. I wanna fix the rotation problem.
+        //}
         Destroy(slash, 0.5f);
 
         Collider2D[] HitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, Enemylayer);

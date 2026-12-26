@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class BossHealth : MonoBehaviour
 {
     public int maxHealth = 50;
-    private int currentHealth;
+    [SerializeField]private int currentHealth;
     public Slider bossBar;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
