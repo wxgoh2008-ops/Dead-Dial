@@ -16,6 +16,18 @@ public class Player_Skills : MonoBehaviour
     public float ImmunityCD = 5f;
     private float ImmunityCDTimer = 0f;
     private float ImmunityDurationTimer = 0f;
+    // --------------------------------------------------------------------------
+    public PlayerCombat damage;
+    public float RageDuration = 2f;
+    public float RageCD = 5f;
+    public float RageCDTimer = 0f;
+    public float RageDurationTimer = 0f;
+    public ParticleSystem RageParticle;
+    // -------------------------------------------------------------------------
+    public GameObject WindSlashPrefab;
+    public float WindslashSpeed = 10f;
+    public float WindslashCD = 2f;
+    public float WindSlashTimer = 0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,7 +38,7 @@ public class Player_Skills : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Immune code timer
+        // Immune code timer ------------------------
         ImmunityCDTimer -= Time.deltaTime;
 
         if (health.IsImmune)
@@ -40,7 +52,21 @@ public class Player_Skills : MonoBehaviour
                 Debug.Log("Immune end");
             }
         }
-        // Healing code timer
+        // Rage Part -------------------------
+        RageCDTimer -= Time.deltaTime;
+        if (damage.IsRage)
+        {
+            RageDurationTimer -= Time.deltaTime;
+            if (RageDurationTimer <= 0f)
+            {
+                RageParticle.Stop();
+                damage.IsRage = false;
+                Debug.Log("Rage End");
+            }
+        }
+
+        // Healing code timer and Windslash
+        WindSlashTimer -= Time.deltaTime;
         HealCDTimer -= Time.deltaTime;
     }
     public void Healing(InputAction.CallbackContext context)
@@ -88,5 +114,34 @@ public class Player_Skills : MonoBehaviour
         health.IsImmune = true;
         ImmunityCDTimer = ImmunityCD;
         ImmunityDurationTimer = ImmunityDuration;
+    }
+    public void Rage(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return; // if still doing it return
+        if (RageCDTimer > 0f || damage.IsRage) return;
+
+        Debug.Log("Im mad rn");
+        RageParticle.Play();
+        damage.IsRage = true;
+        RageCDTimer = RageCD;
+        RageDurationTimer = RageDuration;
+    }
+    public void WindSlash(InputAction.CallbackContext context)
+    {
+        Debug.Log("WindSlash!");
+        if (!context.performed || WindSlashTimer > 0f) return;
+
+        animator.SetTrigger("IsWind");
+        WindSlashTimer = WindslashCD;
+        int SlashDMG = damage.AtkDMG * 3;
+
+        if (damage.IsRage)
+            SlashDMG = SlashDMG * damage.RageMult;
+
+        float angle = Mathf.Atan2(movement.AimDir.y, movement.AimDir.x) * Mathf.Rad2Deg;
+        GameObject w = Instantiate(WindSlashPrefab, damage.attackPoint.position, Quaternion.Euler(0, 0, angle));
+        w.GetComponent<WindSlashSkill>().damage = SlashDMG;
+        w.GetComponent<Rigidbody2D>().linearVelocity = movement.AimDir * WindslashSpeed;
+        Destroy(w, 5f);
     }
 }
