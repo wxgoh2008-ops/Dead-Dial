@@ -211,6 +211,65 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &375031006
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 375031008}
+  - component: {fileID: 375031007}
+  - component: {fileID: 375031009}
+  m_Layer: 0
+  m_Name: LevelManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &375031007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 375031006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb181b05a8e88564bad767e3a807093a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelComplete
+  levelNumber: 1
+  delayBeforeExit: 2
+--- !u!4 &375031008
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 375031006}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.47309, y: 0.2236, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &375031009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 375031006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 375b857f512fd2748a0b0aa2e0ef235a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BackToLevelSelect
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -6173,6 +6232,9 @@ MonoBehaviour:
   AttackOffSet: {x: 0, y: -0.5}
   AtkDMG: 1
   slashPrefab: {fileID: 4202672906671853583, guid: 0be6f4110b3d0844a9d92a43998c7a26, type: 3}
+  IsRage: 0
+  RageMult: 2
+  AttackClip: 0.4
 --- !u!114 &1897625440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6208,6 +6270,16 @@ MonoBehaviour:
   ImmuneParticle: {fileID: 1133709599}
   ImmunityDuration: 2
   ImmunityCD: 5
+  damage: {fileID: 1897625439}
+  RageDuration: 2
+  RageCD: 5
+  RageCDTimer: 0
+  RageDurationTimer: 0
+  RageParticle: {fileID: 681253763}
+  WindSlashPrefab: {fileID: 5607202509035343415, guid: f9879f60b5baf14468a1368483c7a863, type: 3}
+  WindslashSpeed: 10
+  WindslashCD: 2
+  WindSlashTimer: 0
 --- !u!70 &1897625442
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -6518,3 +6590,4 @@ SceneRoots:
   - {fileID: 1897625434}
   - {fileID: 1919357545578941616}
   - {fileID: 1351670328}
+  - {fileID: 375031008}
