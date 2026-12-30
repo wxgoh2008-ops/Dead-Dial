@@ -6641,7 +6641,6 @@ GameObject:
   - component: {fileID: 1692675176}
   - component: {fileID: 1692675175}
   - component: {fileID: 1692675173}
-  - component: {fileID: 1692675174}
   m_Layer: 5
   m_Name: Particle System
   m_TagString: Untagged
@@ -6718,21 +6717,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &1692675174
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1692675168}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 416dc6a7de1d90a44aba3c7b0a989a5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 50
-  currentHealth: 0
-  bossBar: {fileID: 0}
 --- !u!114 &1692675175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7170,7 +7154,7 @@ GameObject:
   - component: {fileID: 1897625442}
   m_Layer: 3
   m_Name: MC_0
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7824,6 +7808,7 @@ GameObject:
   - component: {fileID: 1911899507}
   - component: {fileID: 1911899509}
   - component: {fileID: 1911899510}
+  - component: {fileID: 1911899514}
   - component: {fileID: 1911899512}
   - component: {fileID: 1911899511}
   - component: {fileID: 1911899513}
@@ -8056,6 +8041,19 @@ CapsuleCollider2D:
   m_Offset: {x: -0.0042220894, y: -0.037995007}
   m_Size: {x: 0.33296964, y: 0.65944684}
   m_Direction: 0
+--- !u!114 &1911899514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911899506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a3e812d6a88457468a1fe1fa264e9dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossController
+  player: {fileID: 1897625434}
 --- !u!1 &2113981749
 GameObject:
   m_ObjectHideFlags: 0
@@ -8501,7 +8499,7 @@ PrefabInstance:
       addedObject: {fileID: 1692675173}
     - targetCorrespondingSourceObject: {fileID: 1519875491279914136, guid: 169e5e229fbed634aa9672176db91b8e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1692675174}
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 169e5e229fbed634aa9672176db91b8e, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
